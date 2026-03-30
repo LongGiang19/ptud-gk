@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký thành viên - Gallery Hub</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --glass-bg: rgba(255, 255, 255, 0.9);
+        --text-color: #2d3436;
+        --input-bg: rgba(255, 255, 255, 0.5);
+      }
+
+      [data-theme="dark"] {
+        --bg-gradient: linear-gradient(
+          135deg,
+          #0f0c29 0%,
+          #302b63 50%,
+          #24243e 100%
+        );
+        --glass-bg: rgba(30, 30, 30, 0.85);
+        --text-color: #f5f6fa;
+        --input-bg: rgba(0, 0, 0, 0.4); /* Làm nền input tối hơn một chút */
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        color: var(--text-color); /* Ép toàn bộ body dùng biến màu */
+      }
+
+      .register-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 420px;
+        color: var(--text-color);
+        text-align: center;
+      }
+
+      /* Fix lỗi chữ tiêu đề và văn bản bị chìm */
+      h2,
+      .opacity-75,
+      .small {
+        color: inherit;
+      }
+
+      /* Tùy chỉnh Input Group & Nút con mắt */
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      .form-control {
+        border-radius: 12px;
+        padding: 12px;
+        background: var(--input-bg) !important;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        color: var(
+          --text-color
+        ) !important; /* Đảm bảo chữ trong ô nhập luôn rõ */
+        transition: all 0.3s ease;
+      }
+
+      .form-control::placeholder {
+        color: var(--text-color);
+        opacity: 0.6;
+      }
+
+      [data-theme="dark"] .form-control {
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .form-control:focus {
+        background: transparent !important;
+        border-color: #667eea;
+        box-shadow: none;
+      }
+
+      .btn-toggle-pw {
+        background: var(--input-bg);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-left: none;
+        border-radius: 0 12px 12px 0 !important;
+        color: var(--text-color);
+        padding: 0 15px;
+        transition: all 0.3s;
+      }
+
+      [data-theme="dark"] .btn-toggle-pw {
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .input-group:focus-within .btn-toggle-pw,
+      .input-group:focus-within .form-control {
+        border-color: #667eea;
+      }
+
+      .btn-register {
+        background: linear-gradient(to right, #667eea, #764ba2);
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        font-weight: 600;
+        color: white !important; /* Luôn là màu trắng cho nút bấm */
+        width: 100%;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+      }
+
+      .btn-register:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .link-login {
+        margin-top: 20px;
+        font-size: 0.9rem;
+      }
+      .link-login a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* Cố định màu cho các thẻ phụ khi ở Dark Mode */
+      [data-theme="dark"] .opacity-75 {
+        color: rgba(255, 255, 255, 0.8) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="register-card">
+      <div style="font-size: 3rem; margin-bottom: 10px">✨</div>
+      <h2 class="fw-bold mb-2">Tham gia ngay</h2>
+      <p class="opacity-75 mb-4 small">
+        Tạo tài khoản để bắt đầu lưu trữ những khoảnh khắc đẹp
+      </p>
+
+      <form action="/register" method="post">
+        <input
+          type="text"
+          name="username"
+          class="form-control mb-3"
+          placeholder="Tên đăng nhập"
+          required
+        />
+
+        <div class="input-group">
+          <input
+            type="password"
+            name="password"
+            id="registerPassword"
+            class="form-control"
+            placeholder="Mật khẩu"
+            required
+          />
+          <button
+            class="btn btn-toggle-pw"
+            type="button"
+            onclick="togglePassword()"
+          >
+            <span id="eyeIcon">👁️</span>
+          </button>
+        </div>
+
+        <button type="submit" class="btn btn-register">
+          Đăng ký thành viên
+        </button>
+      </form>
+
+      <div class="link-login">
+        <span class="opacity-75">Đã có tài khoản?</span>
+        <a href="/login">Đăng nhập</a>
+      </div>
+    </div>
+
+    <script>
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+
+      function togglePassword() {
+        const passwordInput = document.getElementById("registerPassword");
+        const eyeIcon = document.getElementById("eyeIcon");
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+          eyeIcon.innerText = "🔒";
+        } else {
+          passwordInput.type = "password";
+          eyeIcon.innerText = "👁️";
+        }
+      }
+    </script>
+  </body>
+</html>
